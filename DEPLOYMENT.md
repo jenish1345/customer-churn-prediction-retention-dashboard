@@ -72,6 +72,7 @@ web: streamlit run app.py --server.port=$PORT
 
 2. **Deploy**:
 ```bash
+# Replace 'your-app-name' with your desired app name
 heroku create your-app-name
 git push heroku main
 ```
@@ -124,16 +125,25 @@ docker run -p 8501:8501 churn-app
 
 ### Environment Variables
 
-Create `.env` file:
+Create `.env` file (customize with your actual credentials):
 ```env
+# Database Configuration
 DATABASE_URL=postgresql://user:pass@host:5432/dbname
-SECRET_KEY=your-secret-key-here
-ADMIN_EMAIL=admin@company.com
+
+# Security
+SECRET_KEY=your-secret-key-here  # Generate a strong random key
+
+# Admin Configuration
+ADMIN_EMAIL=admin@company.com  # Your admin email
+
+# Email/SMTP Configuration (for notifications)
 SMTP_SERVER=smtp.gmail.com
 SMTP_PORT=587
-SMTP_USERNAME=your-email@gmail.com
-SMTP_PASSWORD=your-app-password
+SMTP_USERNAME=your-email@gmail.com  # Your email
+SMTP_PASSWORD=your-app-password     # Your email app password
 ```
+
+**Note**: Replace all placeholder values with your actual credentials before deployment.
 
 ### Database Migration (Production)
 
